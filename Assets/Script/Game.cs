@@ -1,16 +1,14 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Game : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private GameObject carPrefab;
+    [SerializeField] private float[] lanes;
+    [SerializeField] private float spawnEvery = 1f;
+    [SerializeField] private float carSpeed = 5f;
+    private List<GameObject> cars = new List<GameObject>();
+    private float timer;
+    private Vector3 start;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
