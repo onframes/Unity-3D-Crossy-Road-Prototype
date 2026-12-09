@@ -557,6 +557,7 @@ GameObject:
   - component: {fileID: 1319598679}
   - component: {fileID: 1319598678}
   - component: {fileID: 1319598677}
+  - component: {fileID: 1319598681}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -657,6 +658,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1319598681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319598676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3765e64914ed8284b9ad997a32e9c5b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game
+  carPrefab: {fileID: 1729250314}
+  lanes:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  spawnEvery: 1
+  carSpeed: 5
+--- !u!1 &1729250314 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1595435680718447108, guid: beeb28938f17cdf4ebb249ee417512a4, type: 3}
+  m_PrefabInstance: {fileID: 5016576164202171642}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2134325071
 GameObject:
   m_ObjectHideFlags: 0
