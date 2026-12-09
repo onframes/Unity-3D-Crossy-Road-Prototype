@@ -11,4 +11,9 @@ public class Game : MonoBehaviour
     private float timer;
     private Vector3 start;
 
+    void Start()
+    {
+        start = transform.position;
+    }
+
 }
