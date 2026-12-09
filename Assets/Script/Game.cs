@@ -16,4 +16,16 @@ public class Game : MonoBehaviour
         start = transform.position;
     }
 
+    void Update()
+    {
+        int verticalDirection;
+        if(Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            transform.position += new Vector3(0f, 0f, verticalDirection);
+        }
+        if(Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            transform.position -= new Vector3(verticalDirection, 0f, 0f);
+        }
+    }
 }
