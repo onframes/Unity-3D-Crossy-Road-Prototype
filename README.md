@@ -31,7 +31,7 @@ pour structurer une boucle de jeu propre (spawning, gestion de listes dynamiques
 * **Ouvrir dans Unity :**
   1. Clone ce dépôt :
      ```bash
-     git clone [https://github.com/onframes/crossing-prototype.git](https://github.com/onframes/crossing-prototype.git)
+     git clone [https://github.com/onframes/Unity-3D-Crossy-Road-Prototype.git]
      ```
   2. Ouvre le dossier via **Unity Hub** (testé sous **Unity 6**).
 
