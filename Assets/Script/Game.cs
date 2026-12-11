@@ -22,7 +22,7 @@ public class Game : MonoBehaviour
 
     void Update()
     {
-        Vector3 currentPosition = transform.position;
+
 
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
@@ -41,9 +41,11 @@ public class Game : MonoBehaviour
         {
             transform.position += new Vector3(speed, 0f, 0f);
         }
-        currentPosition.x = Mathf.Clamp(currentPosition.x, 0f, 7f);
-        currentPosition.z = Mathf.Clamp(currentPosition.z, 0f, 7f);
-        // transform.position = currentPosition;
+
+        Vector3 currentPosition = transform.position;
+        currentPosition.x = Mathf.Clamp(currentPosition.x, -4f, 4f);
+        currentPosition.z = Mathf.Clamp(currentPosition.z, 0f, 8f);
+        transform.position = currentPosition;
 
         if (transform.position.z >= 10f)
         {
