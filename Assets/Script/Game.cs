@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class Game : MonoBehaviour
 {
+    // PC adaptation
     [SerializeField] private GameObject carPrefab;
     [SerializeField] private float[] lanes;
     [SerializeField] private float speed = 2f;
@@ -14,6 +15,10 @@ public class Game : MonoBehaviour
     private float timer;
     private Vector3 start;
 
+    // Mobile adaptation
+    private Vector2 touchStartPos;
+    private float minSwipeDistance; // Distance minimale en pixels pour valider un swipe
+
     void Start()
     {
         start = transform.position;
@@ -23,7 +28,7 @@ public class Game : MonoBehaviour
     void Update()
     {
 
-
+        // Déplacement au clavier
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             transform.position += new Vector3(0f, 0f, speed);
@@ -41,6 +46,34 @@ public class Game : MonoBehaviour
         {
             transform.position += new Vector3(speed, 0f, 0f);
         }
+
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+
+            if (touch.phase == TouchPhase.Began)
+            {
+                touchStartPos = touch.position;
+            }
+            else if (touch.phase == TouchPhase.Ended)
+            {
+                Vector2 delta = touch.position - touchStartPos;
+                if (delta.magnitude >= minSwipeDistance)
+                {
+                    if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+                    {
+                        if (delta.x > 0) transform.position += new Vector3(speed, 0f, 0f);
+                        else transform.position -= new Vector3(speed, 0f, 0f);
+                    }
+                    else
+                    {
+                        if (delta.y > 0) transform.position += new Vector3(0f, 0f, speed);
+                        else transform.position -= new Vector3(0f, 0f, speed);
+                    }
+                }
+            }
+        }
+
 
         Vector3 currentPosition = transform.position;
         currentPosition.x = Mathf.Clamp(currentPosition.x, -4f, 4f);
@@ -93,7 +126,7 @@ public class Game : MonoBehaviour
         }
         lastLaneIndex = index;
 
-        Vector3 spawnPosition = new Vector3(Random.Range(-9f, -5f), 0.5f, lanes[index]);
+        Vector3 spawnPosition = new Vector3(Random.Range(-15f, -20f), 0.5f, lanes[index]);
         GameObject car = Instantiate(carPrefab, spawnPosition, Quaternion.identity);
         cars.Add(car);
     }
