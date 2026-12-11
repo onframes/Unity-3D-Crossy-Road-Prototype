@@ -8,7 +8,7 @@ public class Game : MonoBehaviour
     [SerializeField] private float speed = 2f;
     [SerializeField] private float spawnEvery = 1f; // Car Spawn toutes les 1 sec
     [SerializeField] private float carSpeed = 8f;
-    private int lastLaneIndex = -1;
+    // private int lastLaneIndex = -1;
     private float nextSpawnTime;
     private List<GameObject> cars = new List<GameObject>();
     private float timer;
