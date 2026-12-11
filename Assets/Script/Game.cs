@@ -28,7 +28,7 @@ public class Game : MonoBehaviour
     void Update()
     {
 
-        // Déplacement au clavier
+        // ===== Déplacement au clavier =====
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             transform.position += new Vector3(0f, 0f, speed);
@@ -47,6 +47,7 @@ public class Game : MonoBehaviour
             transform.position += new Vector3(speed, 0f, 0f);
         }
 
+        // ===== Déplacement mobile / smartphone =====
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
@@ -74,15 +75,14 @@ public class Game : MonoBehaviour
             }
         }
 
-
         Vector3 currentPosition = transform.position;
         currentPosition.x = Mathf.Clamp(currentPosition.x, -4f, 4f);
         currentPosition.z = Mathf.Clamp(currentPosition.z, 0f, 8f);
         transform.position = currentPosition;
 
-        if (transform.position.z >= 10f)
+        if (transform.position.z >= 10f) // Si le joueur atteint la voie 10 (la fin)
         {
-            transform.position = start;
+            transform.position = start; // Réapparition au point de départ
             Debug.Log("You Made It!");
         }
 
