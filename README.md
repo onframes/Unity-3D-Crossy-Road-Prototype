@@ -1,9 +1,17 @@
-# CrossingDog 🚦
+# 🚦 CrossingDog 
 
-Prototype de jeu d'arcade inspiré de *Crossy Road*, développé sous **Unity** en **C#**.
+CrossingDog — Prototype v0.1.0
 
-L'objectif est simple : traverser des voies de circulation en esquivant les véhicules en mouvement. Ce projet me sert de terrain d'entraînement et d'amélioration de technique de gameplay 
-pour structurer une boucle de jeu propre (spawning, gestion de listes dynamiques, timers et détection des limites de l'écran).
+Première version jouable du prototype **CrossingDog**, développé sous Unity (C#) par **OnFrames**.
+
+
+
+### Jouer en ligne
+La version navigateur (WebGL) est disponible directement sur itch.io : [onframes.itch.io](https://onframes.itch.io)
+
+### Note de version
+Il s'agit d'un prototype technique en cours de développement (sans système de score, menu ni habillage sonore définitif).
+
 
 ---
 
@@ -18,10 +26,12 @@ pour structurer une boucle de jeu propre (spawning, gestion de listes dynamiques
 
 ### 🛠️ Ce que ce prototype met en pratique (C# / Unity)
 
-* **Déplacements & entrées :** Lecture brute des axes (`Input.GetAxisRaw`) et mouvement fluide indépendant du framerate (`Time.deltaTime`).
-* **Gestion dynamique des obstacles :** Apparition rythmée des véhicules via un timer personnalisé, stockage dans une `List<T>` et nettoyage propre en boucle inversée (`for` décrémentale avec `RemoveAt`)
-  dès qu'ils sortent de l'écran (`Mathf.Abs`).
-* **Architecture légère :** Découpage des responsabilités entre le contrôleur du joueur et le gestionnaire de trafic.
+### Fonctionnalités incluses
+- **Déplacement sur grille :** mouvement case par case en 3D sur la route et les zones sûres.
+- **Contrôles PC & Mobile :** prise en charge des flèches directionnelles au clavier et des swipes tactiles sur écran mobile.
+- **Génération dynamique de trafic :** apparition de voitures sur plusieurs voies avec intervalles aléatoires et anti-répétition de voie consécutive.
+- **Collisions & boucle de test :** détection d'impact avec les véhicules et réinitialisation automatique au point de départ (ainsi qu'à l'arrivée de l'autre côté).
+- **Cadrage adaptatif :** limitation horizontale calculée selon les bords visibles de la caméra pour rester jouable sur différents ratios d'écran.
 
 ---
 
