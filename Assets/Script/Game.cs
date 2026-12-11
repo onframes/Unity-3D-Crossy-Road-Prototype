@@ -74,7 +74,7 @@ public class Game : MonoBehaviour
                 }
             }
         }
-
+        // Compatibilité écran mobile étroit et écran d'ordinateur large (responsive)
         Vector3 currentPosition = transform.position;
         float minX = -4f;
         float maxX = 4f;
