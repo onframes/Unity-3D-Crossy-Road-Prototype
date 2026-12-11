@@ -76,9 +76,23 @@ public class Game : MonoBehaviour
         }
 
         Vector3 currentPosition = transform.position;
-        currentPosition.x = Mathf.Clamp(currentPosition.x, -4f, 4f);
+        float minX = -4f;
+        float maxX = 4f;
+
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            float dist = Mathf.Abs(currentPosition.z - cam.transform.position.z);
+            float leftVisibleX = cam.ViewportToWorldPoint(new Vector3(0.08f, 0.5f, dist)).x;
+            float rightVisibleX = cam.ViewportToWorldPoint(new Vector3(0.92f, 0.5f, dist)).x;
+
+            minX = Mathf.Max(minX, leftVisibleX);
+            maxX = Mathf.Min(maxX, rightVisibleX);
+        }
+        currentPosition.x = Mathf.Clamp(currentPosition.x, minX, maxX);
         currentPosition.z = Mathf.Clamp(currentPosition.z, 0f, 8f);
         transform.position = currentPosition;
+        // =========
 
         if (transform.position.z >= 10f) // Si le joueur atteint la voie 10 (la fin)
         {
@@ -94,7 +108,8 @@ public class Game : MonoBehaviour
             nextSpawnTime = Random.Range(spawnEvery * 0.6f, spawnEvery * 1.5f); // Redéfinition du prochain délais à attendre pour l'apparition d'une voiture
             SpawnCar();
         }
-
+        // ==============
+        // Attribution de la direction et de la vitesse + comparaison de la distance entre joueur et voiture pour détecter une collision + destruction du véhicule si il sort du champ (9f)
         for (int i = cars.Count - 1; i >= 0; i--)
         {
             Transform car = cars[i].transform;
@@ -112,6 +127,7 @@ public class Game : MonoBehaviour
                 cars.RemoveAt(i);
             }
         }
+        // ==============
     }
 
     void SpawnCar()
