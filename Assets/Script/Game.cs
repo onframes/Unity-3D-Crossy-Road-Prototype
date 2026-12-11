@@ -6,10 +6,10 @@ public class Game : MonoBehaviour
     [SerializeField] private GameObject carPrefab;
     [SerializeField] private float[] lanes;
     [SerializeField] private float speed = 2f;
-    [SerializeField] private float spawnEvery = 1f; // Car Spawn toutes les 1 sec
+    [SerializeField] private float spawnEvery = 1f; // Temps à attendre entre chaque apparition de voiture
     [SerializeField] private float carSpeed = 8f;
-    // private int lastLaneIndex = -1;
-    private float nextSpawnTime;
+    private int lastLaneIndex = -1; // Garde en mémoire l'index en cours du tableau lanes[] (-1 dans Start() -> aucune voie n'est utilisé au lancement)
+    private float nextSpawnTime; // Stock le temps à attendre avant la prochaine apparition de voiture
     private List<GameObject> cars = new List<GameObject>();
     private float timer;
     private Vector3 start;
@@ -53,10 +53,10 @@ public class Game : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        if (timer >= nextSpawnTime)
+        if (timer >= nextSpawnTime) // Si le chronomètre atteint la valeur de nextSpawnTime (1 au départ (voir fonction Start() ))
         {
-            timer = 0f;
-            nextSpawnTime = Random.Range(spawnEvery * 0.6f, spawnEvery * 1.5f);
+            timer = 0f; // Le chrono est remis à zéro
+            nextSpawnTime = Random.Range(spawnEvery * 0.6f, spawnEvery * 1.5f); // Redéfinition du prochain délais à attendre pour l'apparition d'une voiture
             SpawnCar();
         }
 
@@ -81,8 +81,17 @@ public class Game : MonoBehaviour
 
     void SpawnCar()
     {
-        float lane = lanes[Random.Range(0, lanes.Length)];
-        Vector3 spawnPosition = new Vector3(Random.Range(-9, -5), 0.5f, Random.Range(2, 8));
+        if (lanes == null || lanes.Length == 0 || carPrefab == null) return;
+
+        int index = Random.Range(0, lanes.Length);
+
+        if (lanes.Length > 1 && index == lastLaneIndex) // Si il y a au moins 2 voies ET que la voie tirée au sort est la même que la précédente.
+        {
+            index = (index + 1) % lanes.Length; // Décale index d'une case (+ 1), et l'opérateur modulo % lanes.Length fait revenir à 0 si on dépasse la fin du tableau (par exemple (2 + 1) % 3 = 0)
+        }
+        lastLaneIndex = index;
+
+        Vector3 spawnPosition = new Vector3(Random.Range(-9f, -5f), 0.5f, lanes[index]);
         GameObject car = Instantiate(carPrefab, spawnPosition, Quaternion.identity);
         cars.Add(car);
     }
