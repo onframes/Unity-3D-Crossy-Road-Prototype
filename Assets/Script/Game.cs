@@ -17,7 +17,7 @@ public class Game : MonoBehaviour
 
     // Mobile adaptation
     private Vector2 touchStartPos;
-    private float minSwipeDistance; // Distance minimale en pixels pour valider un swipe
+    private float minSwipeDistance = 50f; // Distance minimale en pixels pour valider un swipe
 
     void Start()
     {
