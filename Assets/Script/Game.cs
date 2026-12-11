@@ -5,8 +5,11 @@ public class Game : MonoBehaviour
 {
     [SerializeField] private GameObject carPrefab;
     [SerializeField] private float[] lanes;
-    [SerializeField] private float spawnEvery = 1f;
-    [SerializeField] private float carSpeed = 5f;
+    [SerializeField] private float speed = 2f;
+    [SerializeField] private float spawnEvery = 1f; // Car Spawn toutes les 1 sec
+    [SerializeField] private float carSpeed = 8f;
+    private int lastLaneIndex = -1;
+    private float nextSpawnTime;
     private List<GameObject> cars = new List<GameObject>();
     private float timer;
     private Vector3 start;
@@ -14,36 +17,35 @@ public class Game : MonoBehaviour
     void Start()
     {
         start = transform.position;
+        nextSpawnTime = spawnEvery;
     }
 
     void Update()
     {
-        int verticalDirection = 2;
-        int horizontalDirection = 2;
         Vector3 currentPosition = transform.position;
 
         if (Input.GetKeyDown(KeyCode.UpArrow))
         {
-            transform.position += new Vector3(0f, 0f, verticalDirection);
+            transform.position += new Vector3(0f, 0f, speed);
         }
         else if (Input.GetKeyDown(KeyCode.DownArrow))
         {
-            transform.position -= new Vector3(0f, 0f, verticalDirection);
+            transform.position -= new Vector3(0f, 0f, speed);
         }
 
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            transform.position -= new Vector3(horizontalDirection, 0f, 0f);
+            transform.position -= new Vector3(speed, 0f, 0f);
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            transform.position += new Vector3(horizontalDirection, 0f, 0f);
+            transform.position += new Vector3(speed, 0f, 0f);
         }
-        currentPosition.x = Mathf.Clamp(currentPosition.x, -7f, 7f);
-        currentPosition.z = Mathf.Clamp(currentPosition.z, -7f, 7f);
-        transform.position = currentPosition;
+        currentPosition.x = Mathf.Clamp(currentPosition.x, 0f, 7f);
+        currentPosition.z = Mathf.Clamp(currentPosition.z, 0f, 7f);
+        // transform.position = currentPosition;
 
-        if (transform.position.z >= 4f)
+        if (transform.position.z >= 10f)
         {
             transform.position = start;
             Debug.Log("You Made It!");
@@ -51,18 +53,11 @@ public class Game : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        if (timer >= spawnEvery)
+        if (timer >= nextSpawnTime)
         {
-            timer -= spawnEvery;
+            timer = 0f;
+            nextSpawnTime = Random.Range(spawnEvery * 0.6f, spawnEvery * 1.5f);
             SpawnCar();
-        }
-
-        void SpawnCar()
-        {
-            float lane = lanes[Random.Range(0, lanes.Length)];
-            Vector3 spawnPosition = new Vector3(-9, 0.5f, lane);
-            GameObject car = Instantiate(carPrefab, spawnPosition, Quaternion.identity);
-            cars.Add(car);
         }
 
         for (int i = cars.Count - 1; i >= 0; i--)
@@ -82,5 +77,13 @@ public class Game : MonoBehaviour
                 cars.RemoveAt(i);
             }
         }
+    }
+
+    void SpawnCar()
+    {
+        float lane = lanes[Random.Range(0, lanes.Length)];
+        Vector3 spawnPosition = new Vector3(Random.Range(-9, -5), 0.5f, Random.Range(2, 8));
+        GameObject car = Instantiate(carPrefab, spawnPosition, Quaternion.identity);
+        cars.Add(car);
     }
 }
