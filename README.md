@@ -56,4 +56,4 @@ Il s'agit d'un prototype technique en cours de développement (sans système de 
 
 ---
 
-*Développé par **ONFRAMES** — [Discord](#) · [YouTube](https://www.youtube.com/@onframesdev) · [itch.io](https://onframes.itch.io)*
+*Développé par **ONFRAMES** — [YouTube](https://www.youtube.com/@onframesdev) · [itch.io](https://onframes.itch.io)*
